@@ -1,11 +1,6 @@
 services:
-  dispatch-api:
+  web:
     image: eclipse-mosquitto:2
     restart: unless-stopped
-  web:
-    image: ghcr.io/robot-dispatch/robot-dispatch-web:latest
-    restart: unless-stopped
     ports:
-      - "8080:80"
-    depends_on:
-      - dispatch-api
+      - "1883:1883"
